@@ -1,0 +1,27 @@
+{
+  "csv_records": 3501,
+  "empty_records": 616,
+  "distinct_patient_ids": 2885,
+  "distinct_referenced_files": 5770,
+  "split_seed": 42,
+  "second_stage_seed": 43,
+  "target_fractions": [
+    0.7,
+    0.15,
+    0.15
+  ],
+  "input_pixels_per_eye": [
+    384,
+    384
+  ],
+  "labels": [
+    "N",
+    "D",
+    "G",
+    "C",
+    "A",
+    "H",
+    "M",
+    "O"
+  ]
+}

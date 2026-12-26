@@ -1,0 +1,8 @@
+control,only_control_full,only_control_any,min_Spatial_partial_among_only_control_full,only_Spatial_full,only_Spatial_any,min_control_partial_among_only_Spatial_full
+Patient,1,0,1,8,5,3
+Max,5,1,4,2,5,0
+swin_large,10,1,9,5,6,0
+convnext_base,16,2,14,3,5,0
+efficientnet_b3,8,5,3,13,16,0
+densenet121,14,5,9,19,5,14
+resnet50,15,5,10,18,21,0

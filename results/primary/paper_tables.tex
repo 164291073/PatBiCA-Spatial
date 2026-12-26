@@ -1,0 +1,84 @@
+% Requires booktabs
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{Internal test results for 430 patients. Single-model mAP is the mean $\pm$ sample SD across three seeds. Other columns use logit averaging. AP and AUROC use continuous scores. Raw and constrained F1 are macro-averaged. Exact matches use constrained decoding. Bold values denote column maxima.}
+\label{tab:bica-main}
+\begin{tabular}{lccccccc}
+\toprule
+Method & Single mAP & mAP (8) & mAP (7 diseases) & Macro-AUROC & Raw F1 & Constr. F1 & Exact \\
+\midrule
+Spatial & \textbf{0.6828 $\pm$ 0.0061} & \textbf{0.6924} & 0.6829 & \textbf{0.9047} & 0.6448 & \textbf{0.6564} & \textbf{254/430} \\
+Patient & 0.6802 $\pm$ 0.0013 & 0.6912 & \textbf{0.6852} & 0.9020 & 0.6362 & 0.6337 & 251/430 \\
+Max & 0.6788 $\pm$ 0.0070 & 0.6884 & 0.6775 & 0.9018 & 0.6309 & 0.6272 & 246/430 \\
+Swin-L + Mean & 0.6725 $\pm$ 0.0059 & 0.6810 & 0.6727 & 0.8958 & 0.6209 & 0.6145 & 242/430 \\
+ConvNeXt-B & 0.6687 $\pm$ 0.0011 & 0.6780 & 0.6714 & 0.8861 & \textbf{0.6503} & 0.6228 & 218/430 \\
+EfficientNet-B3 & 0.5618 $\pm$ 0.0075 & 0.5684 & 0.5614 & 0.8373 & 0.5290 & 0.5211 & 181/430 \\
+DenseNet-121 & 0.5577 $\pm$ 0.0053 & 0.5680 & 0.5551 & 0.8270 & 0.5484 & 0.5414 & 167/430 \\
+ResNet-50 & 0.4687 $\pm$ 0.0106 & 0.5086 & 0.4919 & 0.7940 & 0.4748 & 0.4688 & 170/430 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{Eight-label mAP differences for Spatial minus each comparator in percentage points. Each interval is an unadjusted 95\% percentile interval from 10,000 paired patient bootstrap samples, conditional on the fitted models.}
+\label{tab:bica-paired}
+\begin{tabular}{lrrrr}
+\toprule
+Comparator & Ensemble $\Delta$ & 95\% CI & Single mean $\Delta$ & 95\% CI \\
+\midrule
+Patient & $ +0.120 $ & $[-0.989, +1.446]$ & $ +0.260 $ & $[-0.733, +1.193]$ \\
+Max & $ +0.397 $ & $[-1.184, +2.793]$ & $ +0.397 $ & $[-1.073, +2.343]$ \\
+Swin-L + Mean & $ +1.131 $ & $[-1.421, +3.597]$ & $ +1.030 $ & $[-1.237, +3.258]$ \\
+ConvNeXt-B & $ +1.434 $ & $[-1.721, +5.170]$ & $ +1.406 $ & $[-1.512, +4.810]$ \\
+EfficientNet-B3 & $ +12.391 $ & $[+8.526, +16.673]$ & $ +12.097 $ & $[+8.408, +16.076]$ \\
+DenseNet-121 & $ +12.436 $ & $[+8.836, +16.714]$ & $ +12.513 $ & $[+9.141, +16.516]$ \\
+ResNet-50 & $ +18.377 $ & $[+13.665, +23.121]$ & $ +21.415 $ & $[+17.032, +25.849]$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{Test AP for each label after logit averaging. Bold values denote the highest observed AP per label.}
+\label{tab:bica-ap}
+\begin{tabular}{lcccccccc}
+\toprule
+Method & N & D & G & C & A & H & M & O \\
+\midrule
+Spatial & 0.7585 & \textbf{0.7366} & 0.6124 & 0.9107 & 0.6096 & 0.2348 & 0.9558 & 0.7205 \\
+Patient & 0.7329 & 0.7302 & 0.6268 & 0.9102 & 0.6150 & 0.2385 & 0.9587 & 0.7169 \\
+Max & \textbf{0.7646} & 0.7179 & 0.6113 & 0.8909 & \textbf{0.6206} & 0.2208 & 0.9570 & \textbf{0.7240} \\
+Swin-L + Mean & 0.7395 & 0.7136 & 0.5533 & \textbf{0.9336} & 0.6066 & 0.2513 & \textbf{0.9676} & 0.6828 \\
+ConvNeXt-B & 0.7243 & 0.7096 & \textbf{0.6557} & 0.9040 & 0.5352 & \textbf{0.3591} & 0.9601 & 0.5761 \\
+EfficientNet-B3 & 0.6180 & 0.5526 & 0.5273 & 0.8435 & 0.4503 & 0.1590 & 0.9444 & 0.4526 \\
+DenseNet-121 & 0.6580 & 0.6145 & 0.5406 & 0.8720 & 0.3443 & 0.0880 & 0.9216 & 0.5051 \\
+ResNet-50 & 0.6257 & 0.5320 & 0.3856 & 0.8189 & 0.2555 & 0.0916 & 0.8809 & 0.4785 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{Patient outcomes under constrained decoding. The four outcome columns for the 88 patients with multiple diseases partition this subgroup. All plus extra indicates recovery of every true disease with at least one false positive. The final three columns count disease labels across all 430 patients, excluding the normal label.}
+\label{tab:bica-multi}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Method & Exact & All plus extra & Partial & No hit & TP & FP & FN \\
+\midrule
+Spatial & 21 & 13 & 38 & 16 & 218 & 94 & 132 \\
+Patient & 16 & 11 & 40 & 21 & 202 & 89 & 148 \\
+Max & 22 & 15 & 31 & 20 & 216 & 110 & 134 \\
+Swin-L + Mean & 29 & 10 & 28 & 21 & 207 & 117 & 143 \\
+ConvNeXt-B & 30 & 17 & 22 & 19 & 220 & 153 & 130 \\
+EfficientNet-B3 & 20 & 9 & 32 & 27 & 198 & 185 & 152 \\
+DenseNet-121 & 14 & 15 & 43 & 16 & 209 & 206 & 141 \\
+ResNet-50 & 8 & 23 & 25 & 32 & 173 & 222 & 177 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+

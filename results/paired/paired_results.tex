@@ -1,0 +1,22 @@
+% Requires booktabs. Counts are paired at the patient level.
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{Spatial versus seven comparators on the internal test set. For each endpoint the pair gives the number meeting the criterion only with Spatial and only with the comparator, respectively. Differences are percentage points for Spatial minus the comparator. Intervals are unadjusted 95\% paired percentile bootstrap intervals. Exact two-sided McNemar tests were Holm-adjusted across all 28 binary comparisons. Full detection permits additional predicted diseases.}
+\label{tab:bica-paired-secondary}
+\begin{tabular}{lrrr rrr}
+\toprule
+& \multicolumn{3}{c}{Exact match ($n=430$)} & \multicolumn{3}{c}{Full detection ($n=88$)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Control & Pair & $\Delta$ [95\% CI] & $p_{\rm Holm}$ & Pair & $\Delta$ [95\% CI] & $p_{\rm Holm}$ \\
+\midrule
+Patient & 15/12 & $+0.70~[-1.63,+3.02]$ & 1.000 & 8/1 & $+7.95~[+2.27,+14.77]$ & 0.781 \\
+Max & 27/19 & $+1.86~[-1.16,+4.88]$ & 1.000 & 2/5 & $-3.41~[-9.09,+2.27]$ & 1.000 \\
+Swin-L + Mean & 39/27 & $+2.79~[-0.93,+6.51]$ & 1.000 & 5/10 & $-5.68~[-14.77,+2.27]$ & 1.000 \\
+ConvNeXt-B & 75/39 & $+8.37~[+3.72,+13.26]$ & 0.024 & 3/16 & $-14.77~[-23.86,-5.68]$ & 0.102 \\
+EfficientNet-B3 & 106/33 & $+16.98~[+11.86,+22.09]$ & $<0.001$ & 13/8 & $+5.68~[-4.55,+15.91]$ & 1.000 \\
+DenseNet-121 & 119/32 & $+20.23~[+15.12,+25.58]$ & $<0.001$ & 19/14 & $+5.68~[-6.82,+18.18]$ & 1.000 \\
+ResNet-50 & 111/27 & $+19.53~[+14.65,+24.65]$ & $<0.001$ & 18/15 & $+3.41~[-9.09,+15.91]$ & 1.000 \\
+\bottomrule
+\end{tabular}
+\end{table*}

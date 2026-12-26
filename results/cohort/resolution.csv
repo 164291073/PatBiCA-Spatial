@@ -1,0 +1,5 @@
+split,images,distinct_sizes,min_width,max_width,min_height,max_height,smallest_by_area,largest_by_area,repeated_files,repeated_rgb
+train,4036,85,250,5184,188,3456,250x188,5184x3456,0,0
+validation,874,56,250,5184,188,3456,250x188,5184x3456,0,0
+test,860,52,250,5184,188,3456,250x188,5184x3456,0,0
+total,5770,99,250,5184,188,3456,250x188,5184x3456,0,0

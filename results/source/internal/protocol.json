@@ -1,0 +1,23 @@
+{
+  "mode": "test",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "draws": 10000,
+  "candidate": "Spatial_logit",
+  "controls": [
+    "Max_prob",
+    "Max_logit",
+    "Patient_prob",
+    "Patient_logit",
+    "Spatial_prob",
+    "MMP_logit_mean",
+    "MPP_logit_mean"
+  ],
+  "threshold_source": "val",
+  "eps": 1e-06,
+  "primary": "8-label mAP",
+  "test_used_in_past_work": true
+}

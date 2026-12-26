@@ -1,0 +1,25 @@
+% Insert in a LaTeX manuscript with booktabs and tabularx.
+\begin{table*}[t]
+\centering
+\caption{Cohort and image processing for the labeled A07 training release}
+\label{tab:a07-data-en}
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Item & Study protocol \\
+\midrule
+Cohort & 2,885 patients with 5,770 paired color fundus photographs after exclusion of 616 empty CSV records. \\
+Native dimensions & $250\times188$ to $5{,}184\times3{,}456$ pixels (width $\times$ height), with 99 distinct sizes. \\
+Labels and counts & Normal (N, 1,136), diabetes (D, 525), glaucoma (G, 215), cataract (C, 211), age-related macular degeneration (A, 161), hypertension (H, 77), myopia (M, 174) and other diseases or abnormalities (O, 964). \\
+Annotation & Eight binary patient labels. N excludes every disease. One, two and three disease labels occurred in 1,199, 522 and 28 patients, respectively. \\
+Patient split & Iterative multilabel stratification assigned 2,018 patients (69.95\%) to training, 437 (15.15\%) to validation and 430 (14.90\%) to internal testing. Both eyes remained in the same partition. \\
+Duplicate checks & Unique patient identifiers and filenames. A retrospective audit found no duplicate files or identical RGB arrays. No images were removed for duplication. Near duplicates were not assessed. \\
+Preprocessing & Right-eye mirroring, aspect-ratio-preserving resizing, centered black padding to $384\times384$ pixels per eye, and RGB normalization. \\
+Augmentation & Shared random flips, affine transforms and color jitter during training, with independent Gaussian blur per eye. At evaluation, probabilities were averaged over original and horizontally flipped pairs. \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+Category names follow the competition terminology. A patient may contribute to multiple disease counts. The separate competition validation release was excluded. The internal test set was used in earlier development.
+\end{minipage}
+\end{table*}

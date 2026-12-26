@@ -1,0 +1,14 @@
+Item,Study data and protocol
+Unit of analysis,"One patient with two color fundus photographs, one per eye, and one patient-level multilabel vector."
+Sample size,"2,885 patients, 2,885 image pairs and 5,770 JPEG files."
+Annotation records,"The source CSV contained 3,501 records. Excluding 616 entirely empty records left 2,885 records with both images available."
+Native resolution (width x height),"250 x 188 to 5,184 x 3,456 pixels across 99 distinct size combinations."
+Categories,"Normal (N), diabetes (D), glaucoma (G), cataract (C), age-related macular degeneration (A), hypertension (H), myopia (M) and other diseases or abnormalities (O)."
+Annotation format,Eight binary labels per patient. The seven disease labels can co-occur. N is positive if and only if all seven disease labels are negative.
+Disease counts,"1,136 normal, 1,199 with one disease, 522 with two and 28 with three. In total, 550 patients (19.06%) had multiple disease labels."
+Split method,"Patient-level iterative multilabel stratification targeted 70% training, 15% validation and 15% internal testing. Both eyes remained together."
+Actual split,"Training 2,018 (69.95%), validation 437 (15.15%) and internal testing 430 (14.90%)."
+Duplicate checks,"Patient IDs and filenames were unique. A retrospective audit of all 5,770 images found zero identical files and zero identical RGB arrays at matching dimensions. No patients or images were removed for duplication. Near duplicates were not assessed."
+Model input,"Mirror the right eye horizontally, resize each RGB image while preserving its aspect ratio and center it on a black 384 x 384 pixel canvas. Normalize each channel."
+Training augmentation,"Shared random horizontal flips, affine transforms and color jitter, with independent Gaussian blur per eye. Online augmentation leaves patient counts unchanged."
+Validation and internal testing,Disable random training transforms and average the predicted probabilities for the original pair and the pair with both images flipped horizontally.
